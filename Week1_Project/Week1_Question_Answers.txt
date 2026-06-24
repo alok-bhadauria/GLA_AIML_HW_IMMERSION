@@ -1,0 +1,17 @@
+PHASE 1 : How do you audit the dataset before analysis?
+Answer : The dataset contains 500,000 records and 30 columns. No duplicate rows were found. The data spans from 2021 to 2023 and contains some missing values that need preprocessing.
+
+PHASE 2 : Is the pricing data skewed?
+Answer : Yes. Product price, final price and total amount all show positive skewness. Total amount is the most heavily skewed among the pricing related columns.
+
+PHASE 3 : Which categorical columns need special handling before ML?
+Answer : Columns such as category, sub_category, city, country and payment_method must be encoded. Loyalty tier is ordinal and should be encoded while preserving its order.
+
+PHASE 4 : What patterns were observed in product returns?
+Answer : Around 12% of orders were returned. Wrong Item and Not as Described were common return reasons. Return rates were fairly similar across categories and shipping methods.
+
+PHASE 5 : How was feature engineering performed?
+Answer : Missing values were handled using imputers. Numerical features were scaled and categorical features were encoded using a ColumnTransformer pipeline before model preparation.
+
+PHASE 6 : Which features are most related to returns?
+Answer : No strong correlations were observed in the dataset. Discount percentage, session duration and pages viewed showed only very weak relationships with product returns.
